@@ -8,7 +8,7 @@ on:
 
 jobs:
   version:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, lab]
     outputs:
       version: ${{ steps.tag.outputs.version }}
     steps:
@@ -30,7 +30,7 @@ jobs:
 
   release:
     needs: [version, ci]
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, lab]
     permissions:
       contents: write
     steps:
