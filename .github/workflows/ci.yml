@@ -13,8 +13,8 @@ on:
 
 jobs:
   test:
-    # Pinned: ubuntu-latest moved to 26.04, which has no Python 3.9 for setup-python.
-    runs-on: ubuntu-24.04
+    # Self-hosted lab runner (Ubuntu 24.04, which setup-python still has Python 3.9 for).
+    runs-on: [self-hosted, lab]
     strategy:
       matrix:
         # Splunk Enterprise 10.4 runs app Python on 3.9 or 3.13.
@@ -30,7 +30,7 @@ jobs:
       - run: pytest -v
 
   package:
-    runs-on: ubuntu-24.04
+    runs-on: [self-hosted, lab]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
